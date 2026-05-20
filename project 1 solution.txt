@@ -1,0 +1,191 @@
+# ==========================================
+# EUROPEAN BANK DASHBOARD - JUPYTER NOTEBOOK
+# ==========================================
+
+# STEP 1 — Import Libraries
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# OPTIONAL
+# Better chart size
+plt.rcParams['figure.figsize'] = (8,5)
+
+# ==========================================
+# STEP 2 — Load CSV File
+# ==========================================
+
+df = pd.read_csv("/content/European_Bank (1).csv")
+
+# Show first 5 rows
+print(df.head())
+
+# ==========================================
+# STEP 3 — Basic Information
+# ==========================================
+
+print("Total Rows:", df.shape[0])
+print("Total Columns:", df.shape[1])
+
+# ==========================================
+# STEP 4 — KPI VALUES
+# ==========================================
+
+total_customers = df['CustomerId'].count()
+
+total_balance = df['Balance'].sum()
+
+avg_credit_score = df['CreditScore'].mean()
+
+exit_customers = df[df['Exited'] == 1]['CustomerId'].count()
+
+active_customers = df[df['Exited'] == 0]['CustomerId'].count()
+
+print("Total Customers:", total_customers)
+print("Total Balance:", total_balance)
+print("Average Credit Score:", avg_credit_score)
+print("Exit Customers:", exit_customers)
+print("Active Customers:", active_customers)
+
+# ==========================================
+# STEP 5 — CUSTOMERS BY GEOGRAPHY
+# ==========================================
+
+geo = df.groupby('Geography')['CustomerId'].count()
+
+geo.plot(kind='bar')
+
+plt.title("Customers by Geography")
+plt.xlabel("Country")
+plt.ylabel("Customers")
+
+plt.show()
+
+# ==========================================
+# STEP 6 — GENDER DISTRIBUTION
+# ==========================================
+
+gender = df.groupby('Gender')['CustomerId'].count()
+
+gender.plot(
+    kind='pie',
+    autopct='%1.1f%%'
+)
+
+plt.title("Gender Distribution")
+plt.ylabel("")
+
+plt.show()
+
+# ==========================================
+# STEP 7 — EXITED CUSTOMERS ANALYSIS
+# ==========================================
+
+exit_analysis = df.groupby('Exited')['CustomerId'].count()
+
+exit_analysis.plot(
+    kind='pie',
+    autopct='%1.1f%%'
+)
+
+plt.title("Exited Customers Analysis")
+plt.ylabel("")
+
+plt.show()
+
+# ==========================================
+# STEP 8 — AGE DISTRIBUTION
+# ==========================================
+
+df['Age'].plot(
+    kind='hist',
+    bins=20
+)
+
+plt.title("Age Distribution")
+plt.xlabel("Age")
+
+plt.show()
+
+# ==========================================
+# STEP 9 — AVERAGE BALANCE BY GEOGRAPHY
+# ==========================================
+
+avg_balance = df.groupby('Geography')['Balance'].mean()
+
+avg_balance.plot(kind='bar')
+
+plt.title("Average Balance by Geography")
+plt.xlabel("Country")
+plt.ylabel("Average Balance")
+
+plt.show()
+
+# ==========================================
+# STEP 10 — SALARY BY GEOGRAPHY
+# ==========================================
+
+salary = df.groupby('Geography')['EstimatedSalary'].mean()
+
+salary.plot(kind='bar')
+
+plt.title("Average Salary by Geography")
+plt.xlabel("Country")
+plt.ylabel("Salary")
+
+plt.show()
+
+# ==========================================
+# STEP 11 — AGE GROUP ANALYSIS
+# ==========================================
+
+bins = [18,25,35,45,55,65,100]
+
+labels = [
+    '18-25',
+    '25-35',
+    '35-45',
+    '45-55',
+    '55-65',
+    '65+'
+]
+
+df['AgeGroup'] = pd.cut(
+    df['Age'],
+    bins=bins,
+    labels=labels
+)
+
+age_group = df.groupby('AgeGroup')['CustomerId'].count()
+
+age_group.plot(kind='bar')
+
+plt.title("Age Group Analysis")
+plt.xlabel("Age Group")
+plt.ylabel("Customers")
+
+plt.show()
+
+# ==========================================
+# STEP 12 — DASHBOARD SUMMARY
+# ==========================================
+
+print("=================================")
+print(" EUROPEAN BANK DASHBOARD ")
+print("=================================")
+
+print("Total Customers:", total_customers)
+
+print("Total Balance:", round(total_balance,2))
+
+print("Average Credit Score:", round(avg_credit_score,2))
+
+print("Exit Customers:", exit_customers)
+
+print("Active Customers:", active_customers)
+
+print("=================================")
+
+# ==========================================
+# END OF PROJECT
+# ==========================================
